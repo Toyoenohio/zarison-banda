@@ -1,0 +1,178 @@
+---
+import SectionHeading from './SectionHeading.astro';
+
+interface Prensa {
+  medio: string;
+  titulo: string;
+  url: string;
+  /** Año-mes o fecha, solo cuando se puede verificar en la URL del medio */
+  fecha?: string;
+}
+
+/**
+ * Prensa verificada: cada enlace devuelve 200 y apunta al artículo original.
+ * Los AMP se normalizaron a la versión completa del sitio.
+ */
+const prensa: Prensa[] = [
+  {
+    medio: 'Radio Futuro',
+    titulo: 'La banda chilena que desafía la IA y las tendencias urbanas estrena un disco de rock alternativo',
+    url: 'https://www.futuro.cl/2026/08/la-banda-chilena-que-desafia-la-ia-y-las-tendencias-urbanas-estrena-un-disco-de-rock-alternativo/',
+    fecha: 'Ago 2026',
+  },
+  {
+    medio: 'iRock',
+    titulo: 'Zarison presenta Partir de Zero, un álbum que desafía las fórmulas del rock contemporáneo',
+    url: 'https://www.irock.cl/zarison-presenta-partir-de-zero-un-album-que-desafia-las-formulas-del-rock-contemporaneo/',
+  },
+  {
+    medio: 'Rockaxis',
+    titulo: 'Nuevos sonidos chilenos: Keyo Catto, Vientomagia, Zabbatico y más',
+    url: 'https://www.rockaxis.com/entrevista/noticia/51459/nuevos-sonidos-chilenos-keyo-catto-vientomagia-zabbatico-y-mas/',
+  },
+  {
+    medio: 'Con Cultura',
+    titulo: 'Zarison apuesta por un sonido oscuro y envolvente en su nuevo lanzamiento Incertidumbre',
+    url: 'https://concultura.cl/zarison-apuesta-por-un-sonido-oscuro-y-envolvente-en-su-nuevo-lanzamiento-incertidumbre/',
+  },
+  {
+    medio: 'Solo Rock Uruguay',
+    titulo: 'Zarison: rock alternativo chileno con desconfianza hacia las fórmulas',
+    url: 'https://solorock-uruguay.com/2026/06/13/zarison/',
+    fecha: 'Jun 2026',
+  },
+  {
+    medio: 'Radio UdeC',
+    titulo: 'Panorama musical y cultural',
+    url: 'https://www.radioudec.cl/panorama-musical-y-cultural/',
+  },
+  {
+    medio: 'PortalDisc',
+    titulo: 'Zarison en PortalDisc',
+    url: 'https://www.portaldisc.com/artista/zarison',
+  },
+];
+---
+
+<section id="prensa" aria-labelledby="prensa-titulo">
+  <div class="prensa-inner">
+    <SectionHeading
+      id="prensa-titulo"
+      index="03"
+      label="PRENSA / RUIDO MEDIÁTICO"
+      title={'EL FIN JUSTIFICA' + '\n' + 'LOS MEDIOS (DE PRENSA)'}
+    />
+
+    <ul class="lista">
+      {
+        prensa.map((nota) => (
+          <li>
+            <a href={nota.url} target="_blank" rel="noopener noreferrer">
+              <span class="medio">
+                {nota.medio}
+                {nota.fecha && <span class="fecha"> · {nota.fecha}</span>}
+              </span>
+              <span class="titulo">{nota.titulo}</span>
+              <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7M9 7h8v8" />
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="nota">Si escribiste sobre Zarison y falta tu nota, escríbenos y la sumamos.</p>
+  </div>
+</section>
+
+<style>
+  .prensa-inner {
+    position: relative;
+  }
+
+  .lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(244, 237, 226, 0.16);
+  }
+
+  .lista li {
+    border-bottom: 1px solid rgba(244, 237, 226, 0.16);
+  }
+
+  .lista a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'medio flecha'
+      'titulo flecha';
+    gap: 2px 14px;
+    padding: 14px 2px;
+    color: var(--paper);
+    text-decoration: none;
+    transition:
+      background 0.15s ease,
+      padding-left 0.15s ease;
+  }
+
+  .lista a:hover,
+  .lista a:focus-visible {
+    padding-left: 10px;
+    background: rgba(255, 0, 90, 0.08);
+  }
+
+  .medio {
+    grid-area: medio;
+    font-family: var(--font-type);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pink);
+  }
+
+  .fecha {
+    color: #9d9186;
+    letter-spacing: 0.06em;
+  }
+
+  .titulo {
+    grid-area: titulo;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #e7ded2;
+  }
+
+  .lista a:hover .titulo,
+  .lista a:focus-visible .titulo {
+    color: #fff;
+  }
+
+  .flecha {
+    grid-area: flecha;
+    align-self: center;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    color: #6f665e;
+    transition: color 0.15s ease;
+  }
+
+  .lista a:hover .flecha,
+  .lista a:focus-visible .flecha {
+    color: var(--pink);
+  }
+
+  .nota {
+    margin: 16px 0 0;
+    font-family: var(--font-type);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-align: center;
+    color: #7d736b;
+  }
+</style>

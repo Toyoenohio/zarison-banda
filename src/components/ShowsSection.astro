@@ -14,7 +14,7 @@ const base = import.meta.env.BASE_URL;
       <img src={`${base}stickers/hl-6.webp`} alt="" width="380" height="602" loading="lazy" decoding="async" />
     </div>
 
-    <SectionHeading id="gira-titulo" index="03" label="EN VIVO / GIRA" title="PRÓXIMOS CONCIERTOS DE ZARISON (?)" />
+    <SectionHeading id="gira-titulo" index="04" label="EN VIVO / GIRA" title="PRÓXIMOS CONCIERTOS DE ZARISON (?)" />
 
   {
     upcoming.length > 0 && (
@@ -26,14 +26,14 @@ const base = import.meta.env.BASE_URL;
     )
   }
 
-    <p class="disclaimer">
-      Fechas oficiales por confirmar. Las fechas con humor no corresponden a eventos reales ni tienen
-      venta de entradas.
-    </p>
-
     <p class="no-shows" data-shows-empty hidden={upcoming.length > 0}>
       No hay más fechas anunciadas por el momento.<br />
       Nuevas fechas de la gira saldrán pronto.
+    </p>
+
+    <p class="disclaimer">
+      Fechas oficiales por confirmar. Las fechas con humor no corresponden a eventos reales ni tienen venta
+      de entradas.
     </p>
   </div>
 </section>
@@ -92,6 +92,21 @@ const base = import.meta.env.BASE_URL;
     display: flex;
     flex-direction: column;
     gap: 18px;
+  }
+
+  .disclaimer {
+    max-width: 58ch;
+    margin: 34px auto 0;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(244, 237, 226, 0.22);
+    font-family: var(--font-type);
+    font-size: 0.76rem;
+    line-height: 1.7;
+    letter-spacing: 0.02em;
+    text-align: center;
+    text-wrap: balance;
+    color: #9d9186;
+    opacity: 0.9;
   }
 
   .no-shows {
