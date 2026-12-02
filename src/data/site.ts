@@ -41,10 +41,10 @@ export const site: SiteConfig = {
   nameLine1: 'ZARI',
   nameLine2: 'SON',
 
-  lang: 'es',
-  title: 'ZARISON — “Partir de Zero” // Enlaces oficiales y gira',
+  lang: 'es-CL',
+  title: 'Zarison | Banda Chilena de Rock Alternativo',
   description:
-    'Enlaces oficiales, música, preventas y fechas de gira de ZARISON. Nuevo álbum: “Partir de Zero”.',
+    'Zarison, banda chilena de rock alternativo, garage e indie rock. Escucha Partir de Zero y descubre su música, videoclips y conciertos.',
 
   metaLeft: 'NUEVO ROCK CHILENO ★ TOUR 2027 (ENSAYANDO)',
   bookingLabel: 'BOOKING / ONE-SHEET',
@@ -52,19 +52,22 @@ export const site: SiteConfig = {
   album: 'PARTIR DE ZERO',
 
   tagline:
-    'Rock Alternativo Made in Chile. Partir de Zero Disponible en todas las plataformas.',
+    'Rock alternativo Made in Chile. Escucha Partir de Zero, el álbum de Zarison, disponible en todas las plataformas digitales.',
 
   albumTagline: 'UN DISCO ATÍPICO EN UNA ERA ATÍPICA',
   email: 'zarisonband@gmail.com',
 
-  ctaPrimary: { label: 'ESCUCHAR PARTIR DE ZERO', url: 'https://spotify.com' },
+  ctaPrimary: {
+    label: 'ESCUCHAR PARTIR DE ZERO',
+    url: 'https://open.spotify.com/intl-es/album/4BWumhSXVQhfEkal56A14t?si=zNFvJoMLS1SyzQj5CM5bVw',
+  },
   ctaSecondary: { label: 'VER FECHAS', url: '#gira' },
   instagram: { handle: '@zarisonband', url: 'https://instagram.com/zarisonband' },
 
   bio: {
     kicker: '¿Y ESTOS QUIÉNES MIERDA SON?',
     tape: '★ QUIÉN ES ZARISON ★',
-    text: 'Zarison es una banda de rock alternativo chileno de Santiago, Chile. Su sonido cruza garage rock e indie, con guitarras al frente y una saludable desconfianza hacia las fórmulas. Partir de Zero, su nuevo álbum, condensa esa búsqueda en un disco conceptual hecho para decir las cosas a su manera, aunque al algoritmo le dé lo mismo.',
+    text: 'Zarison es una banda chilena de rock alternativo originaria de Santiago. Su sonido cruza el garage rock, el indie y la experimentación sonora, con guitarras al frente y una saludable desconfianza hacia las fórmulas. Partir de Zero (2026), su álbum, condensa esa búsqueda en un disco conceptual hecho para decir las cosas a su manera, aunque al algoritmo le dé lo mismo.',
     tags: ['SANTIAGO · CL', 'ROCK ALTERNATIVO / GARAGE / INDIE'],
     hand: 'stickers/hand.webp',
   },

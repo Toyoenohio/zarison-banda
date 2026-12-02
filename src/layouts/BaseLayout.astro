@@ -32,6 +32,7 @@ const jsonLd = buildJsonLd(pageUrl);
     <meta name="theme-color" content="#0c0b0a" />
     <link rel="preload" href={antonWoff2} as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={pageUrl} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
 
     <meta property="og:type" content="website" />
@@ -39,10 +40,15 @@ const jsonLd = buildJsonLd(pageUrl);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={pageUrl} />
-    <meta property="og:locale" content="es_ES" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:image" content={`${Astro.site?.origin ?? ''}${base}og-zarison.jpg`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name} — ${site.album}`} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${Astro.site?.origin ?? ''}${base}og-zarison.jpg`} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>

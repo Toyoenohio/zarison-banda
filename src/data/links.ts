@@ -20,7 +20,7 @@ export const links: FlyerLink[] = [
   {
     label: 'Escuchar Zarison en Spotify',
     sub: 'Siga a Zarison y añada a su playlist de cabecera, rey',
-    url: 'https://spotify.com',
+    url: 'https://open.spotify.com/intl-es/album/4BWumhSXVQhfEkal56A14t?si=zNFvJoMLS1SyzQj5CM5bVw',
     icon: 'spotify',
   },
   {

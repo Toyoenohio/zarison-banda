@@ -1,42 +1,52 @@
 import { links } from '../data/links';
-import { shows } from '../data/shows';
 import { site } from '../data/site';
 
-/** Solo enlaces externos, para `sameAs` del grupo musical. */
+/** Perfiles oficiales del grupo, para `sameAs`. */
 const socialProfiles = links
   .map((link) => link.url)
-  .filter((url) => url.startsWith('http'));
+  .filter((url) => url.startsWith('http') && /instagram|tiktok/i.test(url));
 
-/** Datos estructurados schema.org del hub (grupo musical + fechas). */
+/** Álbum oficial (mismo destino que el CTA del hero). */
+const albumUrl = site.ctaPrimary.url;
+
+/**
+ * Datos estructurados schema.org del hub: grupo musical + álbum.
+ *
+ * No se emiten `MusicEvent`: las fechas del sitio son parte de la parodia y
+ * declarar eventos inexistentes es justo lo que Google penaliza. Cuando la
+ * banda confirme fechas reales, se agregan una por una con URL propia.
+ */
 export function buildJsonLd(siteUrl: string) {
-  const ics = shows.map((show) => ({
-    '@type': 'MusicEvent',
-    name: `${site.name} en ${show.city}`,
-    startDate: show.date,
-    eventStatus: show.stamp
-      ? 'https://schema.org/EventSoldOut'
-      : 'https://schema.org/EventScheduled',
-    location: {
-      '@type': 'MusicVenue',
-      name: show.venue,
-      address: { '@type': 'PostalAddress', addressLocality: show.city },
-    },
-    performer: { '@type': 'MusicGroup', name: site.name },
-  }));
+  const base = siteUrl.replace(/\/$/, '');
+  const groupId = `${base}/#zarison`;
+  const albumId = `${base}/#partir-de-zero`;
 
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'MusicGroup',
-        name: site.name,
+        '@id': groupId,
+        name: 'Zarison',
+        alternateName: site.name,
         url: siteUrl,
         email: site.email,
-        description: site.tagline,
-        album: { '@type': 'MusicAlbum', name: site.album, albumReleaseType: 'https://schema.org/AlbumRelease' },
+        description:
+          'Banda chilena de rock alternativo originaria de Santiago. Su sonido cruza el garage rock, el indie y la experimentación sonora, con guitarras al frente.',
+        genre: ['Rock alternativo', 'Garage rock', 'Indie rock', 'Rock chileno'],
+        foundingLocation: { '@type': 'Place', name: 'Santiago, Chile' },
         sameAs: socialProfiles,
+        album: { '@id': albumId },
       },
-      ...ics,
+      {
+        '@type': 'MusicAlbum',
+        '@id': albumId,
+        name: 'Partir de Zero',
+        url: albumUrl,
+        byArtist: { '@id': groupId },
+        datePublished: '2026',
+        inLanguage: 'es',
+      },
     ],
   };
 }
