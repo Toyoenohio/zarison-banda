@@ -9,6 +9,15 @@ const socialProfiles = links
 /** Álbum oficial (mismo destino que el CTA del hero). */
 const albumUrl = site.ctaPrimary.url;
 
+/** Integrantes con su rol, tal como están publicados en la ficha del sitio. */
+const miembros = [
+  { '@type': 'Person', name: 'Eduardo Zarhi', roleName: 'voz' },
+  { '@type': 'Person', name: 'Cristián Olivos', roleName: 'guitarra' },
+  { '@type': 'Person', name: 'Pablo Castro', roleName: 'guitarra' },
+  { '@type': 'Person', name: 'Javier Martínez', roleName: 'batería' },
+  { '@type': 'Person', name: 'Jose Gatica', roleName: 'bajo' },
+];
+
 /**
  * Datos estructurados schema.org del hub: grupo musical + álbum.
  *
@@ -35,6 +44,8 @@ export function buildJsonLd(siteUrl: string) {
           'Banda chilena de rock alternativo originaria de Santiago. Su sonido cruza el garage rock, el indie y la experimentación sonora, con guitarras al frente.',
         genre: ['Rock alternativo', 'Garage rock', 'Indie rock', 'Rock chileno'],
         foundingLocation: { '@type': 'Place', name: 'Santiago, Chile' },
+        foundingDate: '2017',
+        member: miembros,
         sameAs: socialProfiles,
         album: { '@id': albumId },
       },
@@ -44,8 +55,10 @@ export function buildJsonLd(siteUrl: string) {
         name: 'Partir de Zero',
         url: albumUrl,
         byArtist: { '@id': groupId },
-        datePublished: '2026',
+        datePublished: '2026-07-31',
+        numTracks: 10,
         inLanguage: 'es',
+        image: `${base}/og-zarison.jpg`,
       },
     ],
   };

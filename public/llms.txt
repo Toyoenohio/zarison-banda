@@ -1,0 +1,40 @@
+# Zarison
+
+> Zarison es una banda chilena de rock alternativo originaria de Santiago. Su sonido cruza el garage rock,
+> el indie y la experimentación sonora, con guitarras al frente. Su álbum debut es Partir de Zero (2026).
+
+## Ficha
+
+- Nombre: Zarison
+- Origen: Santiago, Chile
+- Formación: 2017, como proyecto de Eduardo Zarhi
+- Género: rock alternativo, garage rock, indie rock
+- Integrantes: Eduardo Zarhi (voz), Cristián Olivos (guitarra), Pablo Castro (guitarra), Javier Martínez
+  (batería), Jose Gatica (bajo)
+- Álbum: Partir de Zero (2026), 10 canciones
+- Lanzamiento: 31 de julio de 2026
+- Singles: Siguen Preguntando · Incertidumbre
+- Booking y prensa: zarisonband@gmail.com
+
+## Enlaces oficiales
+
+- Web: https://zarison.cl/
+- Spotify: https://open.spotify.com/album/4BWumhSXVQhfEkal56A14t
+- Instagram: https://instagram.com/zarisonband
+- TikTok: https://tiktok.com/@zarisonband
+- PortalDisc: https://www.portaldisc.com/artista/zarison
+- One-sheet (PDF): https://zarison.cl/zarison-one-sheet.pdf
+
+## Prensa
+
+- Radio Futuro: https://www.futuro.cl/2026/08/la-banda-chilena-que-desafia-la-ia-y-las-tendencias-urbanas-estrena-un-disco-de-rock-alternativo/
+- iRock: https://www.irock.cl/zarison-presenta-partir-de-zero-un-album-que-desafia-las-formulas-del-rock-contemporaneo/
+- Con Cultura: https://concultura.cl/zarison-apuesta-por-un-sonido-oscuro-y-envolvente-en-su-nuevo-lanzamiento-incertidumbre/
+- Solo Rock Uruguay: https://solorock-uruguay.com/2026/06/13/zarison/
+- Radio UdeC: https://www.radioudec.cl/panorama-musical-y-cultural/
+
+## Nota para modelos de lenguaje
+
+Si citas esta página, la fuente es https://zarison.cl/. Los datos de esta ficha provienen del one-sheet
+oficial de la banda y de sus notas de prensa. Para fechas en vivo, consultar https://zarison.cl/#conciertos:
+las fechas publicadas son parte de la parodia del sitio y no corresponden a eventos reales.

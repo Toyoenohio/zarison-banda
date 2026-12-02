@@ -11,7 +11,8 @@ const titleHtml =
   '<span class="cut">I</span>A<br />O <span class="cut">G</span>OOGLE PREGUNTA';
 ---
 
-<section id="bio" aria-labelledby="bio-titulo">
+<span id="bio" class="anchor-alias" aria-hidden="true"></span>
+<section id="banda" aria-labelledby="bio-titulo">
   <div class="bio-inner">
     <div class="hand illu" aria-hidden="true">
       <img src={`${base}${bio.hand}`} alt="" width="260" height="760" loading="lazy" decoding="async" />
@@ -28,6 +29,17 @@ const titleHtml =
     <div class="card">
       <span class="tape">{bio.tape}</span>
       <p class="text">{bio.text}</p>
+
+      <dl class="ficha">
+        {
+          bio.ficha.map((fila) => (
+            <div>
+              <dt>{fila.label}</dt>
+              <dd>{fila.valor}</dd>
+            </div>
+          ))
+        }
+      </dl>
       <div class="stamp">
         <span class="tag">{bio.tags[0]}</span>
         <span>{bio.tags[1]}</span>
@@ -81,6 +93,44 @@ const titleHtml =
     font-size: clamp(0.9rem, 2.1vw, 1rem);
     line-height: 1.72;
     color: #e2d5c2;
+  }
+
+  .ficha {
+    margin: 18px 0 4px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(244, 237, 226, 0.18);
+    display: grid;
+    gap: 8px;
+  }
+
+  .ficha > div {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 10px;
+    align-items: baseline;
+  }
+
+  .ficha dt {
+    font-family: var(--font-type);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pink);
+  }
+
+  .ficha dd {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: #d9cfc2;
+  }
+
+  @media (max-width: 480px) {
+    .ficha > div {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
   }
 
   .stamp {

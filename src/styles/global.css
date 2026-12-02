@@ -246,3 +246,17 @@ section {
     opacity: 0;
   }
 }
+
+/* Anclas heredadas que ya no son el id de la sección */
+.anchor-alias {
+  display: block;
+  position: relative;
+  top: -24px;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Destino de las anclas: que el titular no quede tapado */
+section[id] {
+  scroll-margin-top: 24px;
+}

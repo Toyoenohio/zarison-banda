@@ -34,6 +34,8 @@ export interface SiteConfig {
     /** [ciudad, género] */
     tags: [string, string];
     hand: string;
+    /** Ficha verificable de la banda: lo que un buscador o una IA puede citar */
+    ficha: { label: string; valor: string }[];
   };
   headline: { lines: HeadlineToken[][] };
 }
@@ -64,7 +66,7 @@ export const site: SiteConfig = {
     label: 'ESCUCHAR PARTIR DE ZERO',
     url: 'https://open.spotify.com/intl-es/album/4BWumhSXVQhfEkal56A14t?si=zNFvJoMLS1SyzQj5CM5bVw',
   },
-  ctaSecondary: { label: 'VER FECHAS', url: '#gira' },
+  ctaSecondary: { label: 'VER FECHAS', url: '#conciertos' },
   instagram: { handle: '@zarisonband', url: 'https://instagram.com/zarisonband' },
 
   bio: {
@@ -72,6 +74,17 @@ export const site: SiteConfig = {
     tape: '★ QUIÉN ES ZARISON ★',
     text: 'Zarison es una banda chilena de rock alternativo originaria de Santiago. Su sonido cruza el garage rock, el indie y la experimentación sonora, con guitarras al frente y una saludable desconfianza hacia las fórmulas. Partir de Zero (2026), su álbum, condensa esa búsqueda en un disco conceptual hecho para decir las cosas a su manera, aunque al algoritmo le dé lo mismo.',
     tags: ['SANTIAGO · CL', 'ROCK ALTERNATIVO / GARAGE / INDIE'],
+    ficha: [
+      { label: 'Origen', valor: 'Santiago, Chile' },
+      { label: 'Formación', valor: '2017, proyecto de Eduardo Zarhi' },
+      {
+        label: 'Integrantes',
+        valor: 'Eduardo Zarhi (voz) · Cristián Olivos y Pablo Castro (guitarras) · Javier Martínez (batería) · Jose Gatica (bajo)',
+      },
+      { label: 'Álbum', valor: 'Partir de Zero (2026), 10 canciones' },
+      { label: 'Lanzamiento', valor: '31 de julio de 2026' },
+      { label: 'Singles', valor: 'Siguen Preguntando · Incertidumbre' },
+    ],
     hand: 'stickers/hand.webp',
   },
 
