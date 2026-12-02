@@ -17,13 +17,53 @@ import { site } from '../data/site';
       <a href={site.instagram.url} target="_blank" rel="noopener noreferrer">{site.instagram.handle}</a>, sin salir de acá.
     </p>
 
-    <div class="feed">
+    <div class="feed" data-feed>
       <!-- Elfsight Instagram Feed | zarison band -->
-      <script is:inline src="https://elfsightcdn.com/platform.js" async></script>
       <div class="elfsight-app-f1591817-daa4-4f03-ac39-f6033558346d" data-elfsight-app-lazy></div>
+      <noscript>
+        <p class="sin-js">
+          El feed necesita JavaScript. Puedes verlo directo en
+          <a href={site.instagram.url} target="_blank" rel="noopener noreferrer">{site.instagram.handle}</a>.
+        </p>
+      </noscript>
     </div>
   </div>
 </section>
+
+<script>
+  /**
+   * El widget de Elfsight pesa y bloquea el hilo principal. Su atributo `lazy`
+   * no bastaba: en las mediciones la página oscilaba entre 86 y 98 puntos según
+   * cuándo arrancara el script. Aquí se inyecta solo cuando la sección entra en
+   * pantalla, así el primer render nunca lo espera.
+   */
+  const cargarFeed = () => {
+    if (document.querySelector('script[data-elfsight-loader]')) return;
+    const s = document.createElement('script');
+    s.src = 'https://elfsightcdn.com/platform.js';
+    s.async = true;
+    s.dataset.elfsightLoader = 'true';
+    document.head.appendChild(s);
+  };
+
+  const objetivoFeed = document.querySelector('[data-feed]');
+  if (objetivoFeed) {
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entradas) => {
+          if (entradas.some((e) => e.isIntersecting)) {
+            obs.disconnect();
+            cargarFeed();
+          }
+        },
+        { rootMargin: '400px 0px' }
+      );
+      obs.observe(objetivoFeed);
+    } else {
+      window.addEventListener('load', cargarFeed, { once: true });
+    }
+  }
+</script>
 
 <style>
   .rrss-inner {
@@ -62,5 +102,16 @@ import { site } from '../data/site';
       min-height: 360px;
       padding: 8px;
     }
+  }
+
+  .sin-js {
+    margin: 0;
+    font-family: var(--font-type);
+    font-size: 0.8rem;
+    color: #b9ada0;
+  }
+
+  .sin-js a {
+    color: var(--pink);
   }
 </style>
