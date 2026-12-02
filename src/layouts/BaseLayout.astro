@@ -4,6 +4,7 @@ import '@fontsource/space-grotesk/latin-400.css';
 import '@fontsource/space-grotesk/latin-600.css';
 import '@fontsource/space-grotesk/latin-700.css';
 import '@fontsource/special-elite/latin-400.css';
+import antonWoff2 from '@fontsource/anton/files/anton-latin-400-normal.woff2?url';
 import '../styles/global.css';
 
 import { site } from '../data/site';
@@ -29,6 +30,7 @@ const jsonLd = buildJsonLd(pageUrl);
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0c0b0a" />
+    <link rel="preload" href={antonWoff2} as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={pageUrl} />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
 

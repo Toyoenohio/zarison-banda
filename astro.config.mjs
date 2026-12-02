@@ -6,7 +6,8 @@ import { defineConfig } from 'astro/config';
  * En local, sin variable, se sirve desde la raíz.
  */
 export default defineConfig({
-  site: 'https://toyoenohio.github.io',
+  // El sitio se publica en zarison.cl: el canonical y el og:url salen de aquí.
+  site: 'https://zarison.cl',
   base: process.env.BASE_PATH ?? '/',
   trailingSlash: 'ignore',
   build: {

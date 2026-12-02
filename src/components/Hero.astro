@@ -151,6 +151,9 @@ const base = import.meta.env.BASE_URL;
     font-family: var(--font-display);
     font-size: clamp(4rem, 20vw, 8.8rem);
     line-height: 0.9;
+    /* Reserva el alto de las dos líneas antes de que cargue Anton: sin esto
+       el hero se desplaza cuando la tipografía hace el swap (CLS 0,134). */
+    min-height: calc(2 * clamp(4rem, 20vw, 8.8rem) * 0.9);
     letter-spacing: 0.02em;
     text-transform: uppercase;
     user-select: none;
@@ -159,6 +162,9 @@ const base = import.meta.env.BASE_URL;
   .band-name span {
     display: block;
     position: relative;
+    /* Alto fijo por línea: con line-height menor que 1 el alto depende de las
+       métricas de la fuente, y eso movía el hero al hacer swap a Anton. */
+    height: calc(clamp(4rem, 20vw, 8.8rem) * 0.9);
   }
 
   .band-name .line-2 {
