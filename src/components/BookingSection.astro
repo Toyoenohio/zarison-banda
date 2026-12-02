@@ -2,6 +2,8 @@
 import SectionHeading from './SectionHeading.astro';
 import { site } from '../data/site';
 
+const base = import.meta.env.BASE_URL;
+
 const headingHtml =
   '<span class="cut">T</span>OCAMOS FON<span class="cut">D</span>O<br />' +
   '<span class="pink">…Y TAMBIÉN MÚSICA</span>';
@@ -32,10 +34,33 @@ const headingHtml =
     </a>
 
     <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+
+    <a class="sheet" href={`${base}${site.oneSheet.href}`} download>
+      Descargar one-sheet (PDF)
+    </a>
   </div>
 </section>
 
 <style>
+  .sheet {
+    display: inline-block;
+    margin-top: 14px;
+    font-family: var(--font-type);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #b9ada0;
+    text-decoration: none;
+    border-bottom: 2px dashed rgba(255, 0, 90, 0.55);
+    padding-bottom: 2px;
+    transition: color 0.2s ease;
+  }
+
+  .sheet:hover,
+  .sheet:focus-visible {
+    color: var(--pink);
+  }
+
   .booking {
     position: relative;
     margin-top: 24px;

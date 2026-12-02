@@ -14,6 +14,8 @@ export interface SiteConfig {
   description: string;
   metaLeft: string;
   bookingLabel: string;
+  /** One-sheet descargable del menú superior */
+  oneSheet: { label: string; href: string };
   /** Línea pequeña sobre el nombre del hero */
   badge: string;
   album: string;
@@ -47,7 +49,8 @@ export const site: SiteConfig = {
     'Zarison, banda chilena de rock alternativo, garage e indie rock. Escucha Partir de Zero y descubre su música, videoclips y conciertos.',
 
   metaLeft: 'NUEVO ROCK CHILENO ★ TOUR 2027 (ENSAYANDO)',
-  bookingLabel: 'BOOKING / ONE-SHEET',
+  bookingLabel: 'BOOKING',
+  oneSheet: { label: 'ONE-SHEET', href: 'zarison-one-sheet.pdf' },
   badge: 'NUEVO ÁLBUM DISPONIBLE · SANTIAGO',
   album: 'PARTIR DE ZERO',
 

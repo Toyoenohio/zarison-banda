@@ -8,7 +8,11 @@ const base = import.meta.env.BASE_URL;
 <header class="hero">
   <div class="hero-top">
     <span>{site.metaLeft}</span>
-    <a href={`mailto:${site.email}`}>{site.bookingLabel}</a>
+    <div class="top-links">
+      <a href={`mailto:${site.email}?subject=${encodeURIComponent('Booking Zarison')}`}>{site.bookingLabel}</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href={`${base}${site.oneSheet.href}`} download>{site.oneSheet.label}</a>
+    </div>
   </div>
 
   <span class="band-badge">{site.badge}</span>
@@ -91,6 +95,16 @@ const base = import.meta.env.BASE_URL;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     opacity: 0.9;
+  }
+
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .top-links .sep {
+    opacity: 0.45;
   }
 
   .hero-top a {
