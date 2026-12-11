@@ -1,0 +1,526 @@
+---
+// Panel de contenidos de Zarison. Página suelta, sin layout del sitio:
+// no debe heredar navegación, analítica ni el CSS del escenario.
+const noindex = true;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="theme-color" content="#0d0d10" />
+    <title>Contenido · Zarison</title>
+    <style>
+      :root {
+        --bg: #0d0d10;
+        --panel: #16161b;
+        --line: #2a2a33;
+        --ink: #f2f2f5;
+        --muted: #9a9aa8;
+        --accent: #ff2f6d;
+        --ok: #3ddc84;
+        --bad: #ff6b6b;
+        --radio: 12px;
+        font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 15px;
+        line-height: 1.45;
+        -webkit-text-size-adjust: 100%;
+      }
+      a { color: var(--accent); }
+      button { font: inherit; cursor: pointer; }
+
+      .envoltura { max-width: 900px; margin: 0 auto; padding: 18px 16px 90px; }
+
+      /* ── login ── */
+      .login { max-width: 360px; margin: 14vh auto 0; }
+      .login h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -.01em; }
+      .login p { color: var(--muted); margin: 0 0 20px; font-size: 14px; }
+      .login input { width: 100%; }
+      .login button { width: 100%; margin-top: 10px; }
+
+      /* ── cabecera ── */
+      header.barra {
+        position: sticky; top: 0; z-index: 20;
+        background: rgba(13, 13, 16, .93);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+        padding: 10px 16px;
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      }
+      .marca { font-weight: 700; letter-spacing: .02em; margin-right: auto; }
+      .marca span { color: var(--muted); font-weight: 400; font-size: 13px; }
+      .tabs { display: flex; gap: 4px; background: #1b1b21; padding: 3px; border-radius: 10px; }
+      .tabs button {
+        background: transparent; border: 0; color: var(--muted);
+        padding: 7px 14px; border-radius: 8px; font-size: 14px; font-weight: 600;
+      }
+      .tabs button[aria-selected='true'] { background: #2c2c36; color: var(--ink); }
+
+      .acciones { display: flex; gap: 8px; align-items: center; }
+
+      input, textarea, select {
+        background: #101015; color: var(--ink); border: 1px solid var(--line);
+        border-radius: 9px; padding: 9px 11px; font: inherit; width: 100%;
+      }
+      input:focus, textarea:focus, select:focus { outline: 2px solid #3a3a48; border-color: #4a4a5c; }
+      textarea { resize: vertical; min-height: 74px; line-height: 1.5; }
+      label.campo { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; letter-spacing: .02em; }
+      .campo + .campo, .fila + .fila { margin-top: 10px; }
+
+      .btn-principal {
+        background: var(--accent); color: #fff; border: 0; border-radius: 10px;
+        padding: 9px 18px; font-weight: 700;
+      }
+      .btn-principal:disabled { opacity: .45; cursor: default; }
+      .btn-suave {
+        background: #22222a; color: var(--ink); border: 1px solid var(--line);
+        border-radius: 10px; padding: 8px 13px; font-size: 14px;
+      }
+      .btn-mini {
+        background: #22222a; color: var(--muted); border: 1px solid var(--line);
+        border-radius: 8px; width: 30px; height: 30px; line-height: 1; padding: 0;
+      }
+      .btn-mini:hover { color: var(--ink); }
+      .btn-borrar:hover { color: var(--bad); border-color: #5a2a2a; }
+
+      .seccion { margin-top: 22px; }
+      .seccion > h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 0 0 10px; }
+      .nota { color: var(--muted); font-size: 13px; margin: -4px 0 12px; }
+
+      .tarjeta {
+        border: 1px solid var(--line); background: var(--panel);
+        border-radius: var(--radio); padding: 14px; margin-bottom: 12px;
+      }
+      .tarjeta-cab { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+      .tarjeta-cab .titulo { font-weight: 700; margin-right: auto; font-size: 14px; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .grid3 { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 10px; align-items: end; }
+      .check { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; height: 38px; }
+      .check input { width: auto; }
+
+      .vacio { border: 1px dashed var(--line); border-radius: var(--radio); padding: 24px; text-align: center; color: var(--muted); font-size: 14px; }
+
+      .aviso {
+        position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+        background: #1c1c23; border: 1px solid var(--line); color: var(--ink);
+        padding: 10px 16px; border-radius: 10px; font-size: 14px; max-width: 92vw;
+        box-shadow: 0 10px 30px rgba(0,0,0,.5); display: none; z-index: 40;
+      }
+      .aviso.ok { border-color: #245c3c; }
+      .aviso.bad { border-color: #5c2525; color: #ffd7d7; }
+
+      @media (max-width: 620px) {
+        .grid2, .grid3 { grid-template-columns: 1fr; }
+        .envoltura { padding: 14px 12px 90px; }
+        header.barra { padding: 8px 12px; }
+        .marca { font-size: 14px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="login" class="envoltura" hidden>
+      <form class="login" id="formLogin">
+        <h1>Contenido Zarison</h1>
+        <p>Panel privado. Entra con la contraseña del equipo.</p>
+        <label class="campo" for="pass">Contraseña</label>
+        <input id="pass" type="password" autocomplete="current-password" required />
+        <button class="btn-principal" type="submit" id="btnEntrar">Entrar</button>
+        <p id="errorLogin" style="color: var(--bad); margin-top: 12px; display: none"></p>
+      </form>
+    </div>
+
+    <div id="panel" hidden>
+      <header class="barra">
+        <div class="marca">Zarison <span>· contenido</span></div>
+        <div class="tabs" role="tablist">
+          <button role="tab" data-tab="shows" aria-selected="true">Fechas</button>
+          <button role="tab" data-tab="links" aria-selected="false">Enlaces</button>
+          <button role="tab" data-tab="site" aria-selected="false">Textos</button>
+        </div>
+        <div class="acciones">
+          <a class="btn-suave" href="/" target="_blank" rel="noopener" style="text-decoration:none">Ver sitio</a>
+          <button class="btn-principal" id="btnGuardar" disabled>Guardar</button>
+          <button class="btn-suave" id="btnSalir" title="Cerrar sesión">Salir</button>
+        </div>
+      </header>
+
+      <div class="envoltura">
+        <div id="cargando" class="nota">Cargando contenido…</div>
+
+        <section class="seccion" data-panel="shows" hidden>
+          <h2>Fechas de la gira</h2>
+          <p class="nota">Las fechas pasadas se ocultan solas en el sitio.</p>
+          <div id="listaShows"></div>
+          <button class="btn-suave" id="btnAddShow">+ Agregar fecha</button>
+        </section>
+
+        <section class="seccion" data-panel="links" hidden>
+          <h2>Enlaces del hub</h2>
+          <p class="nota">El orden es el orden en que aparecen en la página.</p>
+          <div id="listaLinks"></div>
+          <button class="btn-suave" id="btnAddLink">+ Agregar enlace</button>
+        </section>
+
+        <section class="seccion" data-panel="site" hidden>
+          <h2>Textos del sitio</h2>
+          <div id="formSite"></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="aviso" id="aviso"></div>
+
+    <script>
+      const $ = (sel, raiz = document) => raiz.querySelector(sel);
+      const ICONOS = ['play', 'spotify', 'apple', 'youtube', 'instagram', 'tiktok', 'playlist', 'bag', 'mail', 'ticket', 'link'];
+
+      let estado = { site: null, shows: null, links: null };
+      let original = { site: null, shows: null, links: null };
+      let tab = 'shows';
+
+      /* ── utilidades DOM ── */
+      function h(tag, props = {}, hijos = []) {
+        const el = document.createElement(tag);
+        for (const [k, v] of Object.entries(props)) {
+          if (k === 'class') el.className = v;
+          else if (k === 'text') el.textContent = v;
+          else if (k === 'html') el.innerHTML = v;
+          else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+          else if (v !== undefined && v !== null) el.setAttribute(k, v);
+        }
+        for (const c of [].concat(hijos)) if (c) el.append(c);
+        return el;
+      }
+
+      function campo(etiqueta, valor, alCambiar, tipo = 'input', extra = {}) {
+        const id = 'c' + Math.random().toString(36).slice(2, 8);
+        const control =
+          tipo === 'textarea'
+            ? h('textarea', { id, rows: extra.rows || 3 })
+            : tipo === 'select'
+              ? h('select', { id })
+              : h('input', { id, type: extra.type || 'text' });
+        if (tipo === 'select') {
+          for (const op of extra.opciones) control.append(h('option', { value: op, text: op }));
+        }
+        control.value = valor ?? '';
+        control.addEventListener('input', () => alCambiar(control.value));
+        control.addEventListener('change', () => alCambiar(control.value));
+        return h('div', { class: 'campo' }, [h('label', { class: 'campo', for: id, text: etiqueta }), control]);
+      }
+
+      function avisar(texto, tipo = '') {
+        const el = $('#aviso');
+        el.textContent = texto;
+        el.className = 'aviso ' + tipo;
+        el.style.display = 'block';
+        clearTimeout(avisar._t);
+        avisar._t = setTimeout(() => (el.style.display = 'none'), tipo === 'bad' ? 9000 : 4500);
+      }
+
+      const clon = (o) => JSON.parse(JSON.stringify(o));
+      const sucio = () => JSON.stringify(estado) !== JSON.stringify(original);
+
+      function refrescarBoton() {
+        $('#btnGuardar').disabled = !sucio();
+      }
+
+      /* ── render: fechas ── */
+      function pintarShows() {
+        const cont = $('#listaShows');
+        cont.textContent = '';
+        if (!estado.shows.length) {
+          cont.append(h('div', { class: 'vacio', text: 'Todavía no hay fechas cargadas.' }));
+          return;
+        }
+        estado.shows.forEach((s, i) => {
+          const cab = h('div', { class: 'tarjeta-cab' }, [
+            h('div', { class: 'titulo', text: `${i + 1}. ${s.city || 'Sin ciudad'} — ${s.venue || 'sin recinto'}` }),
+            h('button', { class: 'btn-mini', title: 'Subir', text: '↑', onclick: () => mover('shows', i, -1) }),
+            h('button', { class: 'btn-mini', title: 'Bajar', text: '↓', onclick: () => mover('shows', i, 1) }),
+            h('button', { class: 'btn-mini btn-borrar', title: 'Borrar', text: '✕', onclick: () => borrar('shows', i) }),
+          ]);
+          const tarjeta = h('div', { class: 'tarjeta' }, [cab]);
+          const g1 = h('div', { class: 'grid2' }, [
+            campo('Fecha', s.date, (v) => { s.date = v; refrescarBoton(); }, 'input', { type: 'date' }),
+            campo('Ciudad', s.city, (v) => { s.city = v; refrescarBoton(); }),
+          ]);
+          const g2 = h('div', { class: 'grid2' }, [
+            campo('Recinto', s.venue, (v) => { s.venue = v; refrescarBoton(); }),
+            campo('Estado', s.status, (v) => { s.status = v; refrescarBoton(); }),
+          ]);
+          const nota = campo('Nota (opcional)', s.note || '', (v) => { s.note = v; refrescarBoton(); }, 'textarea', { rows: 2 });
+          const sello = h('label', { class: 'check' }, [
+            h('input', { type: 'checkbox' }),
+            h('span', { text: 'Mostrar el estado como sello rotado' }),
+          ]);
+          const chk = $('input', sello);
+          chk.checked = !!s.stamp;
+          chk.addEventListener('change', () => { s.stamp = chk.checked; refrescarBoton(); });
+          tarjeta.append(g1, g2, nota, sello);
+          cont.append(tarjeta);
+        });
+      }
+
+      /* ── render: enlaces ── */
+      function pintarLinks() {
+        const cont = $('#listaLinks');
+        cont.textContent = '';
+        if (!estado.links.length) {
+          cont.append(h('div', { class: 'vacio', text: 'Todavía no hay enlaces.' }));
+          return;
+        }
+        estado.links.forEach((l, i) => {
+          const cab = h('div', { class: 'tarjeta-cab' }, [
+            h('div', { class: 'titulo', text: `${i + 1}. ${l.label || 'Sin título'}` }),
+            h('button', { class: 'btn-mini', title: 'Subir', text: '↑', onclick: () => mover('links', i, -1) }),
+            h('button', { class: 'btn-mini', title: 'Bajar', text: '↓', onclick: () => mover('links', i, 1) }),
+            h('button', { class: 'btn-mini btn-borrar', title: 'Borrar', text: '✕', onclick: () => borrar('links', i) }),
+          ]);
+          const tarjeta = h('div', { class: 'tarjeta' }, [cab]);
+          const g1 = h('div', { class: 'grid3' }, [
+            campo('Título', l.label, (v) => { l.label = v; refrescarBoton(); }),
+            campo('Ícono', l.icon, (v) => { l.icon = v; refrescarBoton(); }, 'select', { opciones: ICONOS }),
+            (() => {
+              const envoltorio = h('div', { class: 'campo' }, [
+                h('label', { class: 'campo', text: 'Destacado' }),
+                h('label', { class: 'check' }, [h('input', { type: 'checkbox' }), h('span', { text: 'Sí' })]),
+              ]);
+              const c = $('input', envoltorio);
+              c.checked = !!l.featured;
+              c.addEventListener('change', () => { l.featured = c.checked; refrescarBoton(); });
+              return envoltorio;
+            })(),
+          ]);
+          tarjeta.append(
+            g1,
+            campo('Destino (https://…, mailto:… o #ancla)', l.url, (v) => { l.url = v; refrescarBoton(); }),
+            campo('Subtítulo (opcional)', l.sub || '', (v) => { l.sub = v; refrescarBoton(); }, 'textarea', { rows: 2 }),
+          );
+          cont.append(tarjeta);
+        });
+      }
+
+      function mover(coleccion, i, delta) {
+        const arr = estado[coleccion];
+        const j = i + delta;
+        if (j < 0 || j >= arr.length) return;
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+        refrescarBoton();
+        coleccion === 'shows' ? pintarShows() : pintarLinks();
+      }
+
+      function borrar(coleccion, i) {
+        if (!confirm('¿Borrar esta fila? Se puede deshacer con Ctrl+Z del navegador solo antes de guardar.')) return;
+        estado[coleccion].splice(i, 1);
+        refrescarBoton();
+        coleccion === 'shows' ? pintarShows() : pintarLinks();
+      }
+
+      /* ── render: textos ── */
+      function pintarSite() {
+        const cont = $('#formSite');
+        cont.textContent = '';
+        const s = estado.site;
+
+        const grupo = (titulo, campos) => {
+          const t = h('div', { class: 'tarjeta' }, [h('div', { class: 'tarjeta-cab' }, [h('div', { class: 'titulo', text: titulo })])]);
+          for (const c of campos) t.append(c);
+          cont.append(t);
+        };
+
+        grupo('Identidad', [
+          campo('Nombre de la banda', s.name, (v) => { s.name = v; refrescarBoton(); }),
+          campo('Etiqueta sobre el nombre (badge)', s.badge, (v) => { s.badge = v; refrescarBoton(); }),
+          campo('Álbum', s.album, (v) => { s.album = v; refrescarBoton(); }),
+          campo('Frase del álbum (albumTagline)', s.albumTagline, (v) => { s.albumTagline = v; refrescarBoton(); }),
+          campo('Correo de booking', s.email, (v) => { s.email = v; refrescarBoton(); }),
+          campo('Franja superior (metaLeft)', s.metaLeft, (v) => { s.metaLeft = v; refrescarBoton(); }),
+        ]);
+
+        grupo('Buscadores (título y descripción)', [
+          campo('Título de la pestaña (máx. 60)', s.title, (v) => { s.title = v; refrescarBoton(); }),
+          campo('Descripción para Google (máx. 160)', s.description, (v) => { s.description = v; refrescarBoton(); }, 'textarea', { rows: 3 }),
+          campo('Frase de portada (tagline)', s.tagline, (v) => { s.tagline = v; refrescarBoton(); }, 'textarea', { rows: 3 }),
+        ]);
+
+        grupo('Botones del hero', [
+          campo('Botón principal — texto', s.ctaPrimary.label, (v) => { s.ctaPrimary.label = v; refrescarBoton(); }),
+          campo('Botón principal — enlace', s.ctaPrimary.url, (v) => { s.ctaPrimary.url = v; refrescarBoton(); }),
+          campo('Botón secundario — texto', s.ctaSecondary.label, (v) => { s.ctaSecondary.label = v; refrescarBoton(); }),
+          campo('Botón secundario — enlace', s.ctaSecondary.url, (v) => { s.ctaSecondary.url = v; refrescarBoton(); }),
+          campo('Instagram — usuario', s.instagram.handle, (v) => { s.instagram.handle = v; refrescarBoton(); }),
+          campo('Instagram — enlace', s.instagram.url, (v) => { s.instagram.url = v; refrescarBoton(); }),
+        ]);
+
+        grupo('Biografía', [
+          campo('Antetítulo', s.bio.kicker, (v) => { s.bio.kicker = v; refrescarBoton(); }),
+          campo('Cinta', s.bio.tape, (v) => { s.bio.tape = v; refrescarBoton(); }),
+          campo('Texto', s.bio.text, (v) => { s.bio.text = v; refrescarBoton(); }, 'textarea', { rows: 5 }),
+          campo('Ciudad (etiqueta 1)', s.bio.tags[0], (v) => { s.bio.tags[0] = v; refrescarBoton(); }),
+          campo('Género (etiqueta 2)', s.bio.tags[1], (v) => { s.bio.tags[1] = v; refrescarBoton(); }),
+        ]);
+
+        // ticker
+        const tickerTarjeta = h('div', { class: 'tarjeta' }, [
+          h('div', { class: 'tarjeta-cab' }, [h('div', { class: 'titulo', text: 'Frases de la cinta que corre' })]),
+        ]);
+        s.ticker.forEach((t, i) => {
+          const fila = h('div', { class: 'grid3' }, [
+            campo(`Frase ${i + 1}`, t, (v) => { s.ticker[i] = v; refrescarBoton(); }),
+            h('div'),
+            h('button', { class: 'btn-mini btn-borrar', text: '✕', title: 'Borrar frase', onclick: () => { s.ticker.splice(i, 1); refrescarBoton(); pintarSite(); } }),
+          ]);
+          tickerTarjeta.append(fila);
+        });
+        tickerTarjeta.append(h('button', { class: 'btn-suave', text: '+ Frase', onclick: () => { s.ticker.push(''); refrescarBoton(); pintarSite(); } }));
+        cont.append(tickerTarjeta);
+
+        // ficha
+        const fichaTarjeta = h('div', { class: 'tarjeta' }, [
+          h('div', { class: 'tarjeta-cab' }, [h('div', { class: 'titulo', text: 'Ficha de la banda (la que citan Google y las IA)' })]),
+        ]);
+        s.bio.ficha.forEach((f, i) => {
+          fichaTarjeta.append(
+            h('div', { class: 'grid3' }, [
+              campo('Dato', f.label, (v) => { f.label = v; refrescarBoton(); }),
+              campo('Valor', f.valor, (v) => { f.valor = v; refrescarBoton(); }),
+              h('button', { class: 'btn-mini btn-borrar', text: '✕', title: 'Borrar', onclick: () => { s.bio.ficha.splice(i, 1); refrescarBoton(); pintarSite(); } }),
+            ]),
+          );
+        });
+        fichaTarjeta.append(h('button', { class: 'btn-suave', text: '+ Dato', onclick: () => { s.bio.ficha.push({ label: '', valor: '' }); refrescarBoton(); pintarSite(); } }));
+        cont.append(fichaTarjeta);
+      }
+
+      /* ── pestañas ── */
+      function mostrarTab(nombre) {
+        tab = nombre;
+        document.querySelectorAll('[role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === nombre)));
+        document.querySelectorAll('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== nombre));
+      }
+
+      /* ── datos ── */
+      async function cargar() {
+        $('#cargando').textContent = 'Cargando contenido…';
+        const r = await fetch('/api/content', { headers: { Accept: 'application/json' } });
+        if (r.status === 401) return mostrarLogin();
+        const d = await r.json();
+        if (!r.ok) {
+          $('#cargando').textContent = 'No se pudo cargar: ' + (d.error || r.status);
+          return;
+        }
+        estado = { site: d.site, shows: d.shows, links: d.links };
+        original = clon(estado);
+        $('#cargando').textContent = '';
+        $('#login').hidden = true;
+        $('#panel').hidden = false;
+        pintarShows();
+        pintarLinks();
+        pintarSite();
+        mostrarTab(tab);
+        refrescarBoton();
+      }
+
+      function mostrarLogin() {
+        $('#panel').hidden = true;
+        $('#login').hidden = false;
+        $('#pass').focus();
+      }
+
+      async function guardar() {
+        const cuerpo = {};
+        for (const k of ['shows', 'links', 'site']) {
+          if (JSON.stringify(estado[k]) !== JSON.stringify(original[k])) cuerpo[k] = estado[k];
+        }
+        if (!Object.keys(cuerpo).length) return;
+        $('#btnGuardar').disabled = true;
+        $('#btnGuardar').textContent = 'Guardando…';
+        try {
+          const r = await fetch('/api/content', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(cuerpo),
+          });
+          const d = await r.json();
+          if (!r.ok) throw new Error(d.error || 'Error ' + r.status);
+          original = clon(estado);
+          avisar(`Guardado · commit ${d.commits.map((c) => c.sha).join(', ')} · el sitio se reconstruye en ~1 minuto`, 'ok');
+        } catch (e) {
+          avisar(String(e.message || e), 'bad');
+        } finally {
+          $('#btnGuardar').textContent = 'Guardar';
+          refrescarBoton();
+        }
+      }
+
+      /* ── eventos ── */
+      $('#formLogin').addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const err = $('#errorLogin');
+        err.style.display = 'none';
+        $('#btnEntrar').disabled = true;
+        try {
+          const r = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password: $('#pass').value }),
+          });
+          const d = await r.json();
+          if (!r.ok) throw new Error(d.error || 'No se pudo entrar');
+          $('#pass').value = '';
+          await cargar();
+        } catch (e) {
+          err.textContent = e.message;
+          err.style.display = 'block';
+        } finally {
+          $('#btnEntrar').disabled = false;
+        }
+      });
+
+      document.querySelectorAll('[role=tab]').forEach((b) => b.addEventListener('click', () => mostrarTab(b.dataset.tab)));
+      $('#btnGuardar').addEventListener('click', guardar);
+      $('#btnSalir').addEventListener('click', async () => {
+        await fetch('/api/logout', { method: 'POST' });
+        location.reload();
+      });
+      $('#btnAddShow').addEventListener('click', () => {
+        const hoy = new Date().toISOString().slice(0, 10);
+        estado.shows.push({ date: hoy, city: '', venue: '', status: 'PRONTO' });
+        refrescarBoton();
+        pintarShows();
+      });
+      $('#btnAddLink').addEventListener('click', () => {
+        estado.links.push({ label: '', url: 'https://', icon: 'link' });
+        refrescarBoton();
+        pintarLinks();
+      });
+      window.addEventListener('beforeunload', (e) => {
+        if (sucio()) {
+          e.preventDefault();
+          e.returnValue = '';
+        }
+      });
+
+      /* arranque */
+      (async () => {
+        try {
+          const r = await fetch('/api/login');
+          const d = await r.json();
+          if (d.dentro) await cargar();
+          else mostrarLogin();
+        } catch {
+          mostrarLogin();
+        }
+      })();
+    </script>
+  </body>
+</html>
