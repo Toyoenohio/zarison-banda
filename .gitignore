@@ -17,3 +17,6 @@ pnpm-debug.log*
 
 # secretos locales de wrangler
 .dev.vars
+
+# wrangler local
+.wrangler/
