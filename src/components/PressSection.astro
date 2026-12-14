@@ -7,6 +7,8 @@ interface Prensa {
   url: string;
   /** Año-mes o fecha, solo cuando se puede verificar en la URL del medio */
   fecha?: string;
+  /** Favicon del medio, guardado en /public/prensa */
+  favicon: string;
 }
 
 /**
@@ -19,37 +21,45 @@ const prensa: Prensa[] = [
     titulo: 'La banda chilena que desafía la IA y las tendencias urbanas estrena un disco de rock alternativo',
     url: 'https://www.futuro.cl/2026/08/la-banda-chilena-que-desafia-la-ia-y-las-tendencias-urbanas-estrena-un-disco-de-rock-alternativo/',
     fecha: 'Ago 2026',
+    favicon: '/prensa/futuro.png',
   },
   {
     medio: 'iRock',
     titulo: 'Zarison presenta Partir de Zero, un álbum que desafía las fórmulas del rock contemporáneo',
     url: 'https://www.irock.cl/zarison-presenta-partir-de-zero-un-album-que-desafia-las-formulas-del-rock-contemporaneo/',
+    favicon: '/prensa/irock.png',
   },
   {
     medio: 'Rockaxis',
     titulo: 'Nuevos sonidos chilenos: Keyo Catto, Vientomagia, Zabbatico y más',
     url: 'https://www.rockaxis.com/entrevista/noticia/51459/nuevos-sonidos-chilenos-keyo-catto-vientomagia-zabbatico-y-mas/',
+    favicon: '/prensa/rockaxis.png',
   },
   {
     medio: 'Con Cultura',
     titulo: 'Zarison apuesta por un sonido oscuro y envolvente en su nuevo lanzamiento Incertidumbre',
     url: 'https://concultura.cl/zarison-apuesta-por-un-sonido-oscuro-y-envolvente-en-su-nuevo-lanzamiento-incertidumbre/',
+    favicon: '/prensa/concultura.png',
   },
   {
     medio: 'Solo Rock Uruguay',
     titulo: 'Zarison: rock alternativo chileno con desconfianza hacia las fórmulas',
     url: 'https://solorock-uruguay.com/2026/06/13/zarison/',
     fecha: 'Jun 2026',
+    favicon: '/prensa/solorock.png',
   },
   {
-    medio: 'Radio UdeC',
-    titulo: 'Panorama musical y cultural',
-    url: 'https://www.radioudec.cl/panorama-musical-y-cultural/',
+    medio: 'Diario de Ana Funk',
+    titulo: 'Zarison presenta Partir de Zero, un álbum que desafía las fórmulas del rock contemporáneo',
+    url: 'https://diariodeanafunk.cl/zarison-presenta-partir-de-zero-un-album-que-desafia-las-formulas-del-rock-contemporaneo/',
+    fecha: 'Ago 2026',
+    favicon: '/prensa/anafunk.png',
   },
   {
-    medio: 'PortalDisc',
-    titulo: 'Zarison en PortalDisc',
-    url: 'https://www.portaldisc.com/artista/zarison',
+    medio: 'Portal Metropolitano',
+    titulo: '“Siguen Preguntando”: Zarison irrumpe en la escena con un debut potente que redefine el rock alternativo',
+    url: 'https://portalmetropolitano.cl/siguen-preguntando-zarison-irrumpe-en-la-escena-con-un-debut-potente-que-redefine-el-rock-alternativo/',
+    favicon: '/prensa/metropolitano.png',
   },
 ];
 ---
@@ -69,6 +79,15 @@ const prensa: Prensa[] = [
           <li>
             <a href={nota.url} target="_blank" rel="noopener noreferrer">
               <span class="medio">
+                <img
+                  class="favicon"
+                  src={nota.favicon}
+                  alt=""
+                  width="16"
+                  height="16"
+                  loading="lazy"
+                  decoding="async"
+                />
                 {nota.medio}
                 {nota.fecha && <span class="fecha"> · {nota.fecha}</span>}
               </span>
@@ -125,11 +144,22 @@ const prensa: Prensa[] = [
 
   .medio {
     grid-area: medio;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-family: var(--font-type);
     font-size: 0.72rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--pink);
+  }
+
+  .favicon {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    border-radius: 3px;
+    object-fit: contain;
   }
 
   .fecha {

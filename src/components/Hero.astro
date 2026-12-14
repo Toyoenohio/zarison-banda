@@ -47,12 +47,20 @@ const base = import.meta.env.BASE_URL;
     </a>
     <a class="btn btn--ghost" href={site.ctaSecondary.url}>
       {site.ctaSecondary.label}
-      <span aria-hidden="true">↗</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          d="M7 17 17 7M9 7h8v8"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+      </svg>
     </a>
   </div>
 
   <p class="hero-social">
-    O stalkea a Zarison en
+    O stalkea a Zarison en{' '}
     <a href={site.instagram.url} target="_blank" rel="noopener">
       {site.instagram.handle}<span class="sr-only"> (se abre en una pestaña nueva)</span>
     </a>

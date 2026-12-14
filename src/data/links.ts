@@ -20,25 +20,25 @@ export const links: FlyerLink[] = [
   {
     label: 'Escuchar Zarison en Spotify',
     sub: 'Siga a Zarison y añada a su playlist de cabecera, rey',
-    url: 'https://open.spotify.com/intl-es/album/4BWumhSXVQhfEkal56A14t?si=zNFvJoMLS1SyzQj5CM5bVw',
+    url: 'https://open.spotify.com/artist/1wLumjUGypAR9QyhC3qhHB',
     icon: 'spotify',
   },
   {
     label: 'VIDEOCLIP — INCERTIDUMBRE',
     sub: 'Próximamente… grabando unas últimas tomas.',
-    url: 'https://youtube.com',
+    url: 'https://youtube.com/@zarisonband',
     icon: 'youtube',
   },
   {
     label: 'ESCUCHA ZARISON EN APPLE MUSIC',
     sub: 'También disponible para gente con cable USB-C de $29.990.',
-    url: 'https://music.apple.com',
+    url: 'https://music.apple.com/us/artist/zarison/1296079900',
     icon: 'apple',
   },
   {
     label: 'NUESTRAS PLAYLISTS',
     sub: 'Curadores de música. Y convenientemente, de nosotros mismos.',
-    url: '#',
+    url: 'https://music.apple.com/us/artist/zarison/1296079900',
     icon: 'playlist',
   },
   {
