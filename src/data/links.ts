@@ -38,7 +38,7 @@ export const links: FlyerLink[] = [
   {
     label: 'NUESTRAS PLAYLISTS',
     sub: 'Curadores de música. Y convenientemente, de nosotros mismos.',
-    url: 'https://music.apple.com/us/artist/zarison/1296079900',
+    url: 'https://open.spotify.com/playlist/1paiTS4EjNj3yLlMLzQJWR',
     icon: 'playlist',
   },
   {
